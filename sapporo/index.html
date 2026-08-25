@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>札幌記念（GII）｜穴馬ライダー</title><meta name="description" content="穴馬ライダー｜人気より、可能性。展開・馬場・距離適性から競馬予想をチェック。">
+<style>
+:root{
+  --bg:#080808;--panel:#121212;--panel2:#191919;--gold:#d7a514;
+  --gold2:#f2c52b;--line:#4b3a10;--text:#f7f7f7;--muted:#a5a5a5;
+  --green:#51d58a;--red:#ff7777;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Yu Gothic",sans-serif}
+a{color:inherit}
+.wrap{max-width:1050px;margin:auto;padding:0 16px}
+header{position:sticky;top:0;z-index:50;background:rgba(8,8,8,.97);border-bottom:1px solid #3b3015;backdrop-filter:blur(10px)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 4px;justify-content:center}
+nav a{white-space:nowrap;text-decoration:none;border:1px solid #655016;border-radius:999px;padding:9px 15px;font-size:13px}
+nav a.active,nav a:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+.crumb{font-size:12px;color:#777;margin-bottom:12px}
+.badge{display:inline-block;background:var(--gold);color:#111;font-weight:900;border-radius:999px;padding:7px 13px;font-size:11px;letter-spacing:.5px}
+h1{font-size:36px;margin:14px 0 10px;line-height:1.25}
+h2{font-size:24px;color:var(--gold2);margin:0}
+h3{margin:0}
+.lead{color:#d1d1d1;line-height:1.9;font-size:14px}
+.hero-title{padding:34px 0 22px;border-bottom:1px solid #2b2b2b}
+.update{font-size:11px;color:#777;margin-top:12px}
+.notice{margin:20px 0;padding:16px;border:1px solid #5a4610;background:#151108;border-radius:12px;color:#ddd;font-size:12px;line-height:1.9}
+.notice strong{color:var(--gold2)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:30px 0 14px}
+.section-head span{font-size:10px;color:#707070;letter-spacing:1px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--panel);border:1px solid #3a301b;border-radius:14px;padding:17px}
+.card h3{font-size:15px;color:#f4d35d;margin-bottom:7px}
+.card p{font-size:12px;color:#aaa;line-height:1.75;margin:0}
+.btn{display:inline-block;background:var(--gold);color:#111;text-decoration:none;font-weight:900;padding:12px 20px;border-radius:999px;font-size:12px}
+.btn.outline{background:transparent;color:#fff;border:1px solid #6b5519}
+footer{border-top:1px solid #282828;margin-top:35px;padding:25px 16px 40px;text-align:center;color:#777;font-size:10px;line-height:1.8}
+.race-card{background:linear-gradient(145deg,#191919,#101010);border:1px solid #4b3a12;border-radius:16px;overflow:hidden;margin-bottom:18px}
+.race-top{display:flex;justify-content:space-between;gap:12px;padding:15px 16px;background:#111;border-bottom:1px solid #30250e}
+.race-title{font-size:18px;font-weight:900}.race-meta{font-size:11px;color:#999;margin-top:5px}
+.tag{font-size:10px;font-weight:900;color:var(--gold2);background:#241d0b;border:1px solid #6b5316;border-radius:6px;padding:6px 9px;white-space:nowrap}
+.race-body{padding:16px}
+.status{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.status span{font-size:10px;color:#aaa;background:#171717;border:1px solid #303030;border-radius:5px;padding:5px 8px}
+.status .hot{color:var(--gold2);border-color:#665019}
+.summary{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.pick,.points-box{background:var(--panel2);border:1px solid #292929;border-radius:12px;padding:15px}
+.pick-label{font-size:10px;color:#999;margin-bottom:8px}
+.pick-main{display:flex;align-items:center;gap:12px}
+.symbol{width:44px;height:44px;border-radius:9px;background:var(--gold);color:#111;display:grid;place-items:center;font-weight:900;font-size:20px}
+.horse{font-size:17px;font-weight:900}.horse small{display:block;color:#888;font-size:10px;font-weight:500;margin-top:3px}
+.reason{font-size:12px;color:#ccc;line-height:1.85;margin:13px 0 0}
+.points{display:grid;gap:8px}
+.point{display:flex;justify-content:space-between;gap:8px;background:#111;border-radius:8px;padding:9px 10px;font-size:11px}
+.good{color:var(--green)}.warn{color:var(--gold2)}
+.analysis{margin-top:14px;padding-top:14px;border-top:1px dashed #383838}
+.analysis h3{font-size:13px;margin-bottom:7px}.analysis p{font-size:12px;color:#c9c9c9;line-height:1.85;margin:0}
+.buy{margin-top:14px;background:#100f0b;border:1px solid #5b4612;border-radius:10px;padding:13px}
+.buy-title{font-size:11px;color:var(--gold2);font-weight:900;margin-bottom:8px}
+.buy-items{display:flex;flex-wrap:wrap;gap:7px}
+.buy-items span{font-size:11px;color:#eee;background:#17150e;border:1px solid #514318;border-radius:6px;padding:6px 9px}
+.note{font-size:10px;color:#777;line-height:1.7;margin-top:9px}
+.detail-hero{padding:30px 0 20px}
+.detail-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.detail-panel{background:var(--panel);border:1px solid #3d3218;border-radius:14px;padding:16px}
+.detail-panel h3{font-size:14px;color:var(--gold2);margin-bottom:10px}
+.detail-panel p{font-size:12px;color:#ccc;line-height:1.9;margin:0}
+.mark-table{width:100%;border-collapse:collapse;font-size:12px}
+.mark-table th,.mark-table td{padding:9px;border-bottom:1px solid #2b2b2b;text-align:left}
+.mark-table th{color:#999;font-weight:500}.mark-table td:last-child{color:#777}
+.mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:6px;background:var(--gold);color:#111;font-weight:900}
+.schedule{border:1px solid #2f2f2f;border-radius:12px;overflow:hidden;background:#101010}
+.schedule-row{display:grid;grid-template-columns:100px 1fr 90px;gap:8px;padding:11px 13px;border-top:1px solid #242424;font-size:11px}
+.schedule-row:first-child{border-top:0}.schedule-row b{color:#eee}.schedule-row span{color:#aaa}.schedule-row em{font-style:normal;color:var(--gold2);text-align:right}
+.disclaimer{text-align:center;color:#707070;font-size:10px;line-height:1.9;padding:12px 0 30px}
+@media(max-width:700px){
+  .wrap{padding:0 12px}h1{font-size:29px}.grid3,.detail-grid,.summary{grid-template-columns:1fr}
+  .section-head{margin-top:24px}.race-title{font-size:15px}.schedule-row{grid-template-columns:75px 1fr 62px}
+  nav{justify-content:flex-start}
+}
+</style></head><body>
+<header><nav><a class="" href="/">ホーム</a><a class="" href="/free">無料予想</a><a class="active" href="/race">勝負レース</a><a class="" href="/anauma">穴馬情報</a><a href="/result">買い目・結果</a><a href="/contact">お問い合わせ</a></nav></header>
+<main class="wrap">
+<section class="detail-hero">
+<div class="crumb">ホーム ＞ 無料予想 ＞ 札幌記念</div>
+<span class="badge">GII</span>
+<h1>札幌記念（GII）</h1>
+<p class="lead">8月16日（日）札幌競馬場・芝2,000m。夏競馬の大一番を、展開・洋芝適性・距離適性・人気とのギャップから分析。</p>
+<div class="update">最終更新：2026.08.14 ｜ 現時点予想</div>
+</section>
+
+<div class="notice"><strong>📢 まずは事前分析</strong><br>
+JRA公式では8月16日（日）の札幌記念は札幌・芝2,000m、3歳以上オープンの定量戦、発走予定15:45。出馬表は通常木曜16時頃に発表されるため、現時点では馬番・最終印を確定させず、条件分析を先行公開しています。</div>
+
+<div class="section-head"><h2>レース概要</h2><span>RACE DATA</span></div>
+<div class="grid3">
+<div class="card"><h3>📍 コース</h3><p>札幌競馬場・芝2,000m。コーナー4回の小回りで、道中の位置取りと立ち回りが重要。</p></div>
+<div class="card"><h3>🏇 条件</h3><p>3歳以上オープン・定量。夏の中距離路線を代表するGII。</p></div>
+<div class="card"><h3>🏆 発走</h3><p>8月16日（日）11R・15:45予定。最終情報はJRA公式出馬表で確認。</p></div>
+</div>
+
+<div class="section-head"><h2>穴馬ライダーの攻略ポイント</h2><span>KEY POINTS</span></div>
+<div class="detail-grid">
+<div class="detail-panel">
+<h3>① 展開</h3>
+<p>まず見るのは逃げ・先行馬の頭数。札幌芝2,000mはコーナーを4回通るため、前目でロスなく運べる馬は展開面で優位になりやすい。一方、先行馬が多くなれば中団から長く脚を使えるタイプの浮上も。</p>
+<div class="points" style="margin-top:12px">
+<div class="point"><b>先行少なめ</b><span class="good">前有利を警戒</span></div>
+<div class="point"><b>先行多数</b><span class="warn">差し浮上も</span></div>
+</div>
+</div>
+<div class="detail-panel">
+<h3>② 馬場</h3>
+<p>札幌の洋芝ではスピード一辺倒ではなく、パワーと持続力も確認したい。週末の天候・含水率・当日の芝レースを見て、内外の伸びを最終判断する。</p>
+<div class="points" style="margin-top:12px">
+<div class="point"><b>良馬場</b><span class="good">立ち回り＋末脚</span></div>
+<div class="point"><b>渋化</b><span class="warn">パワー・持続力</span></div>
+</div>
+</div>
+</div>
+
+<div class="section-head"><h2>距離適性・近走内容</h2><span>HORSE PROFILE</span></div>
+<div class="grid3">
+<div class="card"><h3>2,000m適性</h3><p>1800〜2200mでの実績だけでなく、速い流れからの持続力を重視。</p></div>
+<div class="card"><h3>立ち回り</h3><p>4角までに好位置を取れるか。小回りで外を回すロスは軽視しない。</p></div>
+<div class="card"><h3>近走内容</h3><p>着順だけで判断せず、通過順位・上がり・相手関係・不利を確認。</p></div>
+</div>
+
+<div class="section-head"><h2>◎ ○ ▲ ☆ 予想印</h2><span>FINAL MARKS</span></div>
+<div class="detail-panel">
+<table class="mark-table">
+<tbody>
+<tr><th><span class="mark">◎</span></th><td><b>本命候補</b><br>出馬表確定後に最終選定</td><td>軸として最も信頼できる馬</td></tr>
+<tr><th><span class="mark">○</span></th><td><b>対抗候補</b><br>出馬表確定後に最終選定</td><td>本命逆転まで含めて評価</td></tr>
+<tr><th><span class="mark">▲</span></th><td><b>単穴候補</b><br>出馬表確定後に最終選定</td><td>展開ひとつで上位へ</td></tr>
+<tr><th><span class="mark">☆</span></th><td><b>穴候補</b><br>出馬表確定後に最終選定</td><td>人気とのギャップに注目</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="section-head"><h2>現時点の本命ロジック</h2><span>WHY BUY</span></div>
+<div class="race-card">
+<div class="race-body">
+<div class="status"><span class="hot">軸選定：出馬表確定後</span><span>洋芝適性</span><span>2,000m適性</span><span>立ち回り</span></div>
+<p class="lead">現段階では「札幌芝2,000mで、好位〜中団からロスなく運び、長く脚を使える馬」を最優先。実績馬でも人気だけで買うのではなく、枠順・展開・当日馬場との噛み合わせを確認してから◎を決めます。</p>
+</div>
+</div>
+
+<div class="section-head"><h2>☆ 穴馬候補の条件</h2><span>DARK HORSE</span></div>
+<div class="detail-grid">
+<div class="detail-panel"><h3>狙いたい穴タイプ</h3><p>前走着順だけで評価を落としている馬、札幌・洋芝でパフォーマンスを上げる馬、距離短縮・延長がプラスに働く馬を優先。特に「人気はないが展開が向く」馬をワイド・3連系へ。</p></div>
+<div class="detail-panel"><h3>危険な人気馬の見極め</h3><p>能力上位でも、外を回す形になりそう、距離適性に疑問、道悪でパフォーマンスが落ちるなど明確なマイナス材料があれば評価を下げる。人気だけで相手に入れない。</p></div>
+</div>
+
+<div class="section-head"><h2>買い目</h2><span>BETTING PLAN</span></div>
+<div class="race-card">
+<div class="race-body">
+<div class="buy"><div class="buy-title">ワイド｜保険</div><div class="buy-items"><span>◎－○</span><span>◎－☆</span><span>○－☆（押さえ）</span></div><div class="note">本命が来れば何かしら拾える形を意識。最終オッズを見て点数調整。</div></div>
+<div class="buy"><div class="buy-title">馬連｜本線</div><div class="buy-items"><span>◎－○</span><span>◎－▲</span><span>◎－☆</span></div></div>
+<div class="buy"><div class="buy-title">3連複｜回収狙い</div><div class="buy-items"><span>◎－○－▲</span><span>◎－○－☆</span><span>◎－▲－☆</span></div></div>
+<div class="buy"><div class="buy-title">3連単｜一撃</div><div class="buy-items"><span>◎→○→▲</span><span>◎→▲→○</span><span>◎→○→☆</span><span>◎→☆→○</span></div><div class="note">本命軸を基本に、穴の2・3着食い込みを狙う。最終オッズで点数を絞る。</div></div>
+</div>
+</div>
+
+<div class="section-head"><h2>最終更新スケジュール</h2><span>UPDATE</span></div>
+<div class="schedule">
+<div class="schedule-row"><b>8/11</b><span>コース・展開・適性を先行分析</span><em>公開中</em></div>
+<div class="schedule-row"><b>8/13</b><span>出馬表確定後、馬番・馬名・◎○▲☆を反映</span><em>更新</em></div>
+<div class="schedule-row"><b>8/15</b><span>前日の馬場傾向・オッズを確認</span><em>調整</em></div>
+<div class="schedule-row"><b>8/16</b><span>最終印・買い目・点数を確定</span><em>最終版</em></div>
+</div>
+
+<p style="text-align:center;margin:24px 0">
+<a class="btn outline" href="/free">← 無料予想へ</a>
+<a class="btn" href="/chukyo">中京記念を見る →</a>
+</p>
+<div class="disclaimer">※現時点の印は事前分析です。馬番・馬名・オッズ・最終買い目は出馬表確定後に更新します。馬券購入はご自身の判断と責任でお願いします。</div>
+</main>
+<footer>穴馬ライダー｜人気より、可能性。<br>※予想は参考情報です。馬券の購入はご自身の判断と責任でお願いします。的中を保証するものではありません。</footer>
+</body></html>

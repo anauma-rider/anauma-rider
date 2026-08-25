@@ -1,0 +1,38 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/free",
+      "destination": "/free.html"
+    },
+    {
+      "source": "/race",
+      "destination": "/race.html"
+    },
+    {
+      "source": "/anauma",
+      "destination": "/anauma.html"
+    },
+    {
+      "source": "/result",
+      "destination": "/result.html"
+    },
+    {
+      "source": "/sapporo",
+      "destination": "/sapporo.html"
+    },
+    {
+      "source": "/chukyo",
+      "destination": "/chukyo.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/dark-horse",
+      "destination": "/dark.html"
+    }
+  ]
+}
