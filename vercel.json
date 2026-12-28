@@ -1,61 +1,30 @@
 {
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "redirects": [
+  "routes": [
     {
-      "source": "/2027",
-      "destination": "/",
-      "permanent": false
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/2026",
-      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/"
+      "src": "^/2027(?:/|/index\\.html)?$",
+      "status": 307,
+      "headers": {
+        "Location": "/"
+      }
     },
     {
-      "source": "/free",
-      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/free"
+      "src": "^/2026/?$",
+      "dest": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/"
     },
     {
-      "source": "/race",
-      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/race"
+      "src": "^/(free|race|anauma|result|sapporo|chukyo|contact|dark-horse|dark)(?:\\.html|/index(?:\\.html)?|/)?$",
+      "dest": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/$1"
     },
     {
-      "source": "/anauma",
-      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/anauma"
+      "src": "^/(hero\\.png|logo\\.png)$",
+      "dest": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/$1"
     },
     {
-      "source": "/result",
-      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/result"
+      "src": "^/$",
+      "dest": "/index.html"
     },
     {
-      "source": "/sapporo",
-      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/sapporo"
-    },
-    {
-      "source": "/chukyo",
-      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/chukyo"
-    },
-    {
-      "source": "/contact",
-      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/contact"
-    },
-    {
-      "source": "/dark-horse",
-      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/dark-horse"
-    },
-    {
-      "source": "/dark",
-      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/dark"
-    },
-    {
-      "source": "/hero.png",
-      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/hero.png"
-    },
-    {
-      "source": "/logo.png",
-      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/logo.png"
+      "handle": "filesystem"
     }
   ]
 }
