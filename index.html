@@ -15,7 +15,7 @@
 </style>
 </head>
 <body>
-<div class="preview">2027年版｜年間集計は開始前</div>
+<div class="preview" id="year-banner">2027年版｜年間成績</div>
 <header class="nav"><div class="wrap nav-inner"><a class="wordmark" href="#top">穴馬<span>ライダー</span></a><nav class="nav-links" aria-label="ページ内ナビゲーション"><a href="#performance">年間成績</a><a href="#approach">分析方針</a><a href="#official">公式SNS</a></nav></div></header>
 <div class="hero" id="top"><div class="wrap hero-inner"><div>
 <small>DATA × STRATEGY</small>
@@ -27,8 +27,8 @@
 <section id="performance"><div class="wrap">
 <div class="section-head"><div><span class="section-label">2027 PERFORMANCE</span><h2>年間成績・回収率</h2></div><p>集計期間：2027年1月〜12月。実購入と仮想検証は混ぜずに公開し、確定済みの結果のみを反映します。</p></div>
 <div class="seg" role="tablist" aria-label="成績区分"><button id="tab-actual" type="button" role="tab" aria-selected="true" aria-controls="performance-panel" data-mode="actual">実購入成績</button><button id="tab-verification" type="button" role="tab" aria-selected="false" aria-controls="performance-panel" data-mode="verification" tabindex="-1">検証成績</button></div>
-<div id="performance-panel" role="tabpanel" aria-labelledby="tab-actual"><div class="status" aria-live="polite"><i></i><span id="status">実購入｜2027年 集計開始前</span></div>
-<div class="metrics"><article class="metric"><span class="label">年間回収率</span><strong id="roi">—</strong><span class="unit">確定払戻 ÷ 確定購入額</span></article><article class="metric"><span class="label">確定収支</span><strong id="net">—</strong><span class="unit">確定払戻 − 確定購入額</span></article><article class="metric"><span class="label">確定購入額</span><strong id="cost">—</strong><span class="unit">未確定分を除く</span></article><article class="metric"><span class="label">確定払戻額</span><strong id="payout">—</strong><span class="unit">確定済みレースのみ</span></article></div>
+<div id="performance-panel" role="tabpanel" aria-labelledby="tab-actual"><div class="status" aria-live="polite"><i></i><span id="status">実購入｜2027年 集計データを確認中</span></div>
+<div class="metrics"><article class="metric"><span class="label">年間回収率</span><strong id="roi">—</strong><span class="unit">確定払戻 ÷ 確定購入額</span></article><article class="metric"><span class="label">確定収支</span><strong id="net">—</strong><span class="unit">確定払戻 − 確定購入額</span></article><article class="metric"><span class="label">確定購入額</span><strong id="cost">—</strong><span class="unit">未確定分を除く</span></article><article class="metric"><span class="label">確定払戻額</span><strong id="payout">—</strong><span class="unit">確定済み記録のみ</span></article></div>
 <div class="month-head"><h3>月別成績</h3><span>単位：円・％</span></div>
 <div class="table-wrap" role="region" aria-label="2027年月別成績表" tabindex="0"><table><thead><tr><th scope="col">月</th><th scope="col">確定購入</th><th scope="col">確定払戻</th><th scope="col">収支</th><th scope="col">回収率</th><th scope="col">的中率</th></tr></thead><tbody id="monthly"><tr><th scope="row">1月</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><th scope="row">2月</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
@@ -42,7 +42,7 @@
 <tr><th scope="row">10月</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><th scope="row">11月</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><th scope="row">12月</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
-<p class="table-note" id="method-note">未集計は「—」で表示します。金額・回収率は確定分のみ。的中率は確定した対象レースのうち的中したレースの割合です。</p></div>
+<p class="table-note" id="method-note">未集計は「—」。金額・回収率は確定分のみ。的中率は的中と返還を区別できる確定記録が揃うまで表示しません。</p></div>
 </div></section>
 <section id="approach"><div class="wrap"><div class="section-head"><div><span class="section-label">OUR APPROACH</span><h2>穴馬ライダーの分析方針</h2></div><p>能力評価とオッズの妙味を分けて考え、結果から判断を振り返ります。</p></div>
 <div class="method-grid"><article class="method"><h3>レース条件を読む</h3><p>コース特性、距離、馬場、展開などから、各馬が力を出しやすい条件を確認します。</p></article><article class="method"><h3>能力と妙味を分ける</h3><p>近走内容・脚質・血統などを複合的に分析し、人気だけに左右されない評価を行います。</p></article><article class="method"><h3>結果を検証する</h3><p>予想と確定結果を照合し、うまくいった判断と見落としを次の分析に生かします。</p></article></div>
@@ -58,17 +58,23 @@
 <script>
 'use strict';
 // 未確定データを推定しない。各月に確認済みの集計のみを設定する。
-const data={actual:Array(12).fill(null),verification:Array(12).fill(null)};
+let data={actual:Array(12).fill(null),verification:Array(12).fill(null)};
+let state='loading',selectedMode='actual';
+const int=n=>Number.isSafeInteger(n)&&n>=0;
+function validRecord(v){return v===null||(v&&Object.keys(v).sort().join(',')==='cost,hits,payout,races'&&int(v.cost)&&v.cost>0&&int(v.payout)&&int(v.races)&&(v.hits===null||(int(v.hits)&&v.hits<=v.races)));}
+function validate(s){return s&&s.schemaVersion===1&&s.year===2027&&(s.asOf===null||(/^2027-\d{2}-\d{2}$/.test(s.asOf)))&&['actual','verification'].every(k=>Array.isArray(s[k])&&s[k].length===12&&s[k].every(validRecord)&&['cost','payout'].every(m=>Number.isSafeInteger(s[k].reduce((n,r)=>n+(r?r[m]:0),0))));}
+async function loadPerformance(){try{const response=await fetch('/performance-2027.json',{cache:'no-store'});if(!response.ok)throw Error('Unavailable');const s=await response.json();if(!validate(s))throw Error('Invalid data');data=s;state='loaded';document.getElementById('year-banner').textContent=s.asOf?'2027年版｜確定記録 '+s.asOf+' まで':'2027年版｜年間集計は開始前';}catch(e){state='error';document.getElementById('year-banner').textContent='2027年版｜集計データ取得エラー';}render(selectedMode);}
 const yen=n=>Number.isFinite(n)?n.toLocaleString('ja-JP')+'円':'—';
 const pct=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&b>0?(a/b*100).toFixed(1)+'%':'—';
 const amount=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)?a-b:null;
 const sum=(arr,key)=>arr.length&&arr.every(v=>Number.isFinite(v[key]))?arr.reduce((s,v)=>s+v[key],0):null;
 const tabs=[...document.querySelectorAll('[role=tab]')];
 function render(mode){
+ selectedMode=mode;
  const actual=mode==='actual', values=data[mode], settled=values.filter(v=>v!==null);
  const cost=sum(settled,'cost'),payout=sum(settled,'payout');
  const label=actual?'実購入':'仮想検証';
- document.getElementById('status').textContent=label+'｜2027年 '+(settled.length?'確定済み集計':'集計開始前');
+ document.getElementById('status').textContent=label+'｜2027年 '+(state==='loading'?'集計データを確認中':state==='error'?'集計データを取得できません。再読み込みしてください。':settled.length?'確定済み集計':'集計開始前');
  document.getElementById('roi').textContent=pct(payout,cost);
  document.getElementById('net').textContent=yen(amount(payout,cost));
  document.getElementById('cost').textContent=yen(cost);
@@ -80,11 +86,12 @@ function render(mode){
  }));
  document.querySelector('.metric:nth-child(3) .label').textContent=actual?'確定購入額':'検証購入額';
  document.querySelector('.metric:nth-child(4) .label').textContent=actual?'確定払戻額':'検証払戻額';
- document.getElementById('method-note').textContent=(actual?'実購入の記録です。':'仮想購入による検証記録です。実購入成績には含めません。')+' 未集計は「—」。回収率は確定分のみ、的中率は確定対象レースに占める的中レースの割合です。';
+ document.getElementById('method-note').textContent=(actual?'実購入の記録です。':'仮想購入による検証方式別記録の合算です。実購入成績には含めません。')+' 未集計は「—」。回収率は確定分のみ。的中率は的中と返還を区別できる確定記録が揃うまで表示しません。';
  tabs.forEach(t=>{const chosen=t.dataset.mode===mode;t.setAttribute('aria-selected',String(chosen));t.tabIndex=chosen?0:-1;});
  document.getElementById('performance-panel').setAttribute('aria-labelledby','tab-'+mode);
 }
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>render(t.dataset.mode));t.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const j=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+1)%tabs.length;render(tabs[j].dataset.mode);tabs[j].focus();}});});
 render('actual');
+loadPerformance();
 </script>
 </body></html>
