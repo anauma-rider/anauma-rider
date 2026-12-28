@@ -1,38 +1,61 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/2027",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
+      "source": "/2026",
+      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/"
+    },
+    {
       "source": "/free",
-      "destination": "/free.html"
+      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/free"
     },
     {
       "source": "/race",
-      "destination": "/race.html"
+      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/race"
     },
     {
       "source": "/anauma",
-      "destination": "/anauma.html"
+      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/anauma"
     },
     {
       "source": "/result",
-      "destination": "/result.html"
+      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/result"
     },
     {
       "source": "/sapporo",
-      "destination": "/sapporo.html"
+      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/sapporo"
     },
     {
       "source": "/chukyo",
-      "destination": "/chukyo.html"
+      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/chukyo"
     },
     {
       "source": "/contact",
-      "destination": "/contact/index.html"
+      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/contact"
     },
     {
       "source": "/dark-horse",
-      "destination": "/dark.html"
+      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/dark-horse"
+    },
+    {
+      "source": "/dark",
+      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/dark"
+    },
+    {
+      "source": "/hero.png",
+      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/hero.png"
+    },
+    {
+      "source": "/logo.png",
+      "destination": "https://anaumarider-mt1ch19fi-724v6cftds-3511s-projects.vercel.app/logo.png"
     }
   ]
 }
